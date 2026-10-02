@@ -417,6 +417,7 @@ static NSArray<NSPasteboardType> *NotiePasteboardImageTypes(void) {
 @property CaptureTextView *textView;
 @property NSPopUpButton *destinationPopUp;
 @property NSMenuItem *markdownTargetMenuItem;
+@property NSMenuItem *openNotesFolderMenuItem;
 @property NSMenuItem *recordingsFolderMenuItem;
 @property NSMenuItem *openRecordingFolderMenuItem;
 @property NSMenuItem *openTranscriptFolderMenuItem;
@@ -508,6 +509,8 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     [mainMenu addItem:appMenuItem];
     NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"Notie"];
     appMenuItem.submenu = appMenu;
+    [appMenu addItem:[[NSMenuItem alloc] initWithTitle:@"Choose Default Note File…" action:@selector(chooseMarkdownFile:) keyEquivalent:@"o"]];
+    [appMenu addItem:[NSMenuItem separatorItem]];
     [appMenu addItem:[[NSMenuItem alloc] initWithTitle:@"Quit Notie" action:@selector(quit:) keyEquivalent:@"q"]];
 
     NSMenuItem *editMenuItem = [NSMenuItem new];
@@ -548,42 +551,58 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     }
 
     NSMenu *menu = [NSMenu new];
-    self.recordMenuItem = [[NSMenuItem alloc] initWithTitle:@"Record" action:@selector(toggleRecording:) keyEquivalent:@""];
+    self.recordMenuItem = [[NSMenuItem alloc] initWithTitle:@"Record Audio" action:@selector(toggleRecording:) keyEquivalent:@""];
     self.recordMenuItem.target = self;
     [menu addItem:self.recordMenuItem];
     self.screenRecordMenuItem = [[NSMenuItem alloc] initWithTitle:@"Record Screen" action:@selector(toggleScreenRecording:) keyEquivalent:@""];
     self.screenRecordMenuItem.target = self;
     self.screenRecordMenuItem.toolTip = @"Capture the primary display, system audio, and microphone into an MP4 file.";
     [menu addItem:self.screenRecordMenuItem];
-    self.recordingsFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Recordings Folder: None" action:@selector(chooseRecordingsFolder:) keyEquivalent:@""];
-    self.recordingsFolderMenuItem.target = self;
-    [menu addItem:self.recordingsFolderMenuItem];
-    self.openRecordingFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Open Recording Folder" action:@selector(openRecordingFolder:) keyEquivalent:@""];
-    self.openRecordingFolderMenuItem.target = self;
-    [menu addItem:self.openRecordingFolderMenuItem];
-    [self buildRecordingLogMenuItem];
-    [menu addItem:self.recordingLogMenuItem];
-    [menu addItem:[NSMenuItem separatorItem]];
-
-    NSMenuItem *transcribeAudioItem = [[NSMenuItem alloc] initWithTitle:@"Transcribe Audio or Video File…" action:@selector(chooseAudioFileForTranscription:) keyEquivalent:@""];
-    transcribeAudioItem.target = self;
-    [menu addItem:transcribeAudioItem];
-    self.openTranscriptFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Open Transcript Folder" action:@selector(openTranscriptFolder:) keyEquivalent:@""];
-    self.openTranscriptFolderMenuItem.target = self;
-    [menu addItem:self.openTranscriptFolderMenuItem];
+    NSMenuItem *transcribeItem = [[NSMenuItem alloc] initWithTitle:@"Transcribe File…" action:@selector(chooseAudioFileForTranscription:) keyEquivalent:@""];
+    transcribeItem.target = self;
+    [menu addItem:transcribeItem];
     [self buildTranscriptionProgressMenuItem];
     [menu addItem:self.transcriptionProgressMenuItem];
-    [self buildTranscriptionLogMenuItem];
-    [menu addItem:self.transcriptionLogMenuItem];
     [menu addItem:[NSMenuItem separatorItem]];
-
     [menu addItem:[[NSMenuItem alloc] initWithTitle:@"New Note" action:@selector(showCaptureWindow:) keyEquivalent:@"k"]];
     [menu addItem:[[NSMenuItem alloc] initWithTitle:@"Save Note" action:@selector(saveNote:) keyEquivalent:@"\r"]];
-    self.markdownTargetMenuItem = [[NSMenuItem alloc] initWithTitle:@"Default Target File: None" action:@selector(chooseMarkdownFile:) keyEquivalent:@"o"];
-    [menu addItem:self.markdownTargetMenuItem];
     [menu addItem:[NSMenuItem separatorItem]];
+
+    NSMenuItem *foldersItem = [[NSMenuItem alloc] initWithTitle:@"Open Folder" action:nil keyEquivalent:@""];
+    NSMenu *foldersMenu = [[NSMenu alloc] initWithTitle:@"Open Folder"];
+    foldersItem.submenu = foldersMenu;
+    self.openNotesFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Notes" action:@selector(openNotesFolder:) keyEquivalent:@""];
+    self.openNotesFolderMenuItem.target = self;
+    [foldersMenu addItem:self.openNotesFolderMenuItem];
+    self.openRecordingFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Recordings" action:@selector(openRecordingFolder:) keyEquivalent:@""];
+    self.openRecordingFolderMenuItem.target = self;
+    [foldersMenu addItem:self.openRecordingFolderMenuItem];
+    self.openTranscriptFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Transcripts" action:@selector(openTranscriptFolder:) keyEquivalent:@""];
+    self.openTranscriptFolderMenuItem.target = self;
+    [foldersMenu addItem:self.openTranscriptFolderMenuItem];
+    [menu addItem:foldersItem];
+    NSMenuItem *settingsItem = [[NSMenuItem alloc] initWithTitle:@"Settings" action:nil keyEquivalent:@""];
+    NSMenu *settingsMenu = [[NSMenu alloc] initWithTitle:@"Settings"];
+    settingsItem.submenu = settingsMenu;
+    self.recordingsFolderMenuItem = [[NSMenuItem alloc] initWithTitle:@"Recordings Folder: None" action:@selector(chooseRecordingsFolder:) keyEquivalent:@""];
+    self.recordingsFolderMenuItem.target = self;
+    [settingsMenu addItem:self.recordingsFolderMenuItem];
+    self.markdownTargetMenuItem = [[NSMenuItem alloc] initWithTitle:@"Default Note File: None" action:@selector(chooseMarkdownFile:) keyEquivalent:@"o"];
+    self.markdownTargetMenuItem.target = self;
+    [settingsMenu addItem:self.markdownTargetMenuItem];
+    [settingsMenu addItem:[NSMenuItem separatorItem]];
+    [self buildRecordingLogMenuItem];
+    [self buildTranscriptionLogMenuItem];
+    NSMenuItem *logsItem = [[NSMenuItem alloc] initWithTitle:@"View Logs" action:nil keyEquivalent:@""];
+    NSMenu *logsMenu = [[NSMenu alloc] initWithTitle:@"View Logs"];
+    logsItem.submenu = logsMenu;
+    [logsMenu addItem:self.recordingLogMenuItem];
+    [logsMenu addItem:self.transcriptionLogMenuItem];
+    [settingsMenu addItem:logsItem];
+    [menu addItem:settingsItem];
     [menu addItem:[[NSMenuItem alloc] initWithTitle:@"Quit" action:@selector(quit:) keyEquivalent:@"q"]];
     self.statusItem.menu = menu;
+
 }
 
 - (void)buildTranscriptionProgressMenuItem {
@@ -976,6 +995,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     self.recordingStartedAt = NSDate.date;
     self.recording = YES;
     self.recordMenuItem.title = @"Stop Recording";
+    self.screenRecordMenuItem.enabled = NO;
     self.statusItem.button.toolTip = @"Recording audio…";
     NotieLogRecordingMessage(@"Microphone and Core Audio system recording started successfully.");
 }
@@ -1074,7 +1094,8 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     self.recording = NO;
     if (failure) NotieLogRecordingError([NSString stringWithFormat:@"Stopping recording because of error: %@", failure.localizedDescription ?: @"unknown error"]);
     else NotieLogRecordingMessage(@"Stopping microphone and Core Audio system recording normally.");
-    self.recordMenuItem.title = @"Record";
+    self.recordMenuItem.title = @"Record Audio";
+    self.screenRecordMenuItem.enabled = YES;
     [self.systemAudioRecorder stop];
     self.systemAudioRecorder = nil;
     [self.audioEngine stop];
@@ -1640,6 +1661,14 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     RegisterEventHotKey(kVK_ANSI_K, cmdKey, hotKeyID, GetApplicationEventTarget(), 0, &_hotKeyRef);
 }
 
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+    if (menuItem.action == @selector(saveNote:)) return self.window.isVisible;
+    if (menuItem == self.recordMenuItem || menuItem == self.screenRecordMenuItem ||
+        menuItem == self.openNotesFolderMenuItem || menuItem == self.openRecordingFolderMenuItem ||
+        menuItem == self.openTranscriptFolderMenuItem) return menuItem.enabled;
+    return YES;
+}
+
 #if 0 // Standalone screenshot capture removed.
 - (void)registerScreenshotHotKey {
     if (self.screenshotHotKeyRef || !self.recording) return;
@@ -1972,6 +2001,14 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     [self updateTargetControls];
 }
 
+- (void)openNotesFolder:(id)sender {
+    NSURL *fileURL = [self currentMarkdownFileURL];
+    if (!fileURL) return;
+    BOOL scoped = [fileURL startAccessingSecurityScopedResource];
+    [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[fileURL]];
+    if (scoped) [fileURL stopAccessingSecurityScopedResource];
+}
+
 - (void)openRecordingFolder:(id)sender {
     NSString *lastRecordingPath = [NSUserDefaults.standardUserDefaults stringForKey:LastRecordingFolderPathKey];
     NSURL *lastRecordingURL = lastRecordingPath.length > 0 ? [NSURL fileURLWithPath:lastRecordingPath isDirectory:YES] : nil;
@@ -2116,7 +2153,9 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     } else {
         [self.destinationPopUp selectItemWithTitle:@"Write to File"];
     }
-    NSString *targetTitle = path.length > 0 ? [NSString stringWithFormat:@"Default Target File: %@", path.lastPathComponent] : @"Default Target File: None";
+    NSString *targetTitle = path.length > 0 ? [NSString stringWithFormat:@"Default Note File: %@", path.lastPathComponent] : @"Default Note File: None";
+    self.openNotesFolderMenuItem.enabled = path.length > 0 && [NSFileManager.defaultManager fileExistsAtPath:path];
+    self.openNotesFolderMenuItem.toolTip = path.length > 0 ? path : @"Choose a default note file in Settings first.";
     self.markdownTargetMenuItem.title = targetTitle;
     self.markdownTargetMenuItem.toolTip = path.length > 0 ? path : @"Click to choose the default Markdown file.";
     NSString *recordingsFolderTitle = recordingsFolderPath.length > 0 ? [NSString stringWithFormat:@"Recordings Folder: %@", recordingsFolderPath.lastPathComponent] : @"Recordings Folder: None";
