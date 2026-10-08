@@ -325,9 +325,25 @@ static NSArray<NSPasteboardType> *NotiePasteboardImageTypes(void) {
 @property (nonatomic, copy) void (^escapeHandler)(void);
 @property (nonatomic, copy) void (^chooseMarkdownFileHandler)(void);
 @property (nonatomic, copy) BOOL (^pasteboardImageHandler)(NSPasteboard *pasteboard);
+- (void)resetCaptureStyle;
+- (void)resetCaptureTypingAttributes;
 @end
 
 @implementation CaptureTextView
+- (void)resetCaptureTypingAttributes {
+    self.typingAttributes = @{
+        NSFontAttributeName: [NSFont systemFontOfSize:22 weight:NSFontWeightRegular],
+        NSForegroundColorAttributeName: NSColor.labelColor
+    };
+}
+
+- (void)resetCaptureStyle {
+    // Rich text is needed for image attachments, but note text has one fixed style.
+    self.font = [NSFont systemFontOfSize:22 weight:NSFontWeightRegular];
+    self.textColor = NSColor.labelColor;
+    [self resetCaptureTypingAttributes];
+}
+
 - (void)keyDown:(NSEvent *)event {
     BOOL commandDown = (event.modifierFlags & NSEventModifierFlagCommand) != 0;
     BOOL commandOnly = (event.modifierFlags & NSEventModifierFlagDeviceIndependentFlagsMask) == NSEventModifierFlagCommand;
@@ -369,7 +385,7 @@ static NSArray<NSPasteboardType> *NotiePasteboardImageTypes(void) {
         [self insertText:plainText replacementRange:self.selectedRange];
         return;
     }
-    [super paste:sender];
+    [super pasteAsPlainText:sender];
 }
 
 - (NSDragOperation)draggingEntered:(id<NSDraggingInfo>)sender {
@@ -1612,10 +1628,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     scrollView.autohidesScrollers = YES;
     scrollView.scrollerStyle = NSScrollerStyleOverlay;
     self.textView = [[CaptureTextView alloc] initWithFrame:NSMakeRect(0, 0, scrollView.contentSize.width, scrollView.contentSize.height)];
-    NSFont *spotlightLikeFont = [NSFont systemFontOfSize:22 weight:NSFontWeightRegular];
-    self.textView.font = spotlightLikeFont;
-    self.textView.typingAttributes = @{NSFontAttributeName: spotlightLikeFont, NSForegroundColorAttributeName: NSColor.labelColor};
-    self.textView.textColor = NSColor.labelColor;
+    [self.textView resetCaptureStyle];
     self.textView.backgroundColor = NSColor.textBackgroundColor;
     self.textView.textContainerInset = NSMakeSize(10, 6);
     self.textView.richText = YES;
@@ -1822,6 +1835,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     [self positionCaptureWindowBottomRight];
     [self.window makeKeyAndOrderFront:nil];
     self.textView.string = @"";
+    [self.textView resetCaptureStyle];
     [self.pendingImages removeAllObjects];
     [self.attachmentImageIDs removeAllObjects];
     [self updateTargetControls];
@@ -2135,7 +2149,13 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
 }
 
 - (void)textDidChange:(NSNotification *)notification {
+    [self.textView resetCaptureStyle];
     [self updateTargetControls];
+}
+
+- (void)textViewDidChangeSelection:(NSNotification *)notification {
+    // AppKit derives typing attributes from the selection, including attachments.
+    [self.textView resetCaptureTypingAttributes];
 }
 
 - (void)refocusCaptureWindow {
