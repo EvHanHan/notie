@@ -4,9 +4,9 @@ A tiny macOS menu bar app for fast idea capture into a Markdown file, Apple Note
 
 ## Beta
 
-Notie is preparing an early beta for **macOS 14.2 or newer**, on Intel and Apple Silicon. The beta is **not Developer ID signed or notarized by Apple**, so macOS may block the first launch. Read the [beta installation guide](docs/BETA.md) for installation, permissions, and known limitations.
+Notie is available as an early beta for **macOS 14.2 or newer**, on Intel and Apple Silicon. The beta is **not Developer ID signed or notarized by Apple**, so macOS may block the first launch. Read the [beta installation guide](docs/BETA.md) for installation, permissions, and known limitations.
 
-- [Beta download](https://github.com/EvHanHan/notie/releases/tag/beta-v1.0.0) (available after the beta workflow publishes).
+- [Beta download](https://github.com/EvHanHan/notie/releases/tag/beta-v1.0.0).
 - [Report a problem or share feedback](https://github.com/EvHanHan/notie/issues/new?template=beta-feedback.yml).
 - [Launch-page draft and launch kit](docs/launch/README.md).
 

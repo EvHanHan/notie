@@ -2,14 +2,14 @@
 
 ## Landing page
 
-`index.html` is a static landing-page draft. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the beta release, and should be checked after publishing that release. The product illustration is an illustrative capture example, not a screenshot.
+`index.html` is a static landing-page draft. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the published beta release. The product illustration is an illustrative capture example, not a screenshot.
 
 ## Release
 
 The existing Build Release workflow requires Apple credentials. **Build Unsigned Beta** does not.
 
 - To test packaging without publishing: run **Build Unsigned Beta** manually from GitHub Actions. Its downloadable artifact contains a DMG and checksum.
-- To publish the first beta: push tag `beta-v1.0.0` to a reviewed commit. The beta workflow builds the app and creates a public GitHub prerelease with `docs/BETA_RELEASE.md` as its description. It does not replace the latest stable release.
+- The first beta is published at tag `beta-v1.0.0`. To publish another beta, push a new `beta-v*` tag to a reviewed commit. The beta workflow builds the app and creates a public GitHub prerelease with `docs/BETA_RELEASE.md` as its description. It does not replace the latest stable release.
 - Use a new beta tag for later releases. Update release notes and the landing-page download URL to match.
 - A Git tag does not change the app's internal version; update `Resources/Info.plist` when that version needs to change.
 
