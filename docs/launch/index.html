@@ -49,7 +49,6 @@
     .workspace { min-width: 0; }
     .file { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fdfdfd; box-shadow: 0 18px 55px #0000000c; }
     .file-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .9375rem; }
-    .file-bar span { color: var(--accent); font-size: .875rem; }
     .file-content { height: 260px; overflow: auto; padding: 24px; }
     .file-content h2 { margin: 0 0 20px; font: 600 1.125rem/1.5 ui-monospace, monospace; color: #333333; }
     .empty { color: var(--muted); font-size: .9375rem; }
@@ -121,7 +120,7 @@
     </div>
     <section class="workspace" aria-label="Simulated Markdown file">
       <div class="file">
-        <div class="file-bar"><strong>ideas.md</strong><span id="file-status" role="status" aria-live="polite">Try ⌘K</span></div>
+        <div class="file-bar"><strong>ideas.md</strong></div>
         <div class="file-content" id="file-content">
           <h2># My ideas</h2>
           <p class="empty" id="empty">Your next idea goes here.<br>Press ⌘K or <button type="button" id="start-demo">click to try it</button>.</p>
@@ -141,7 +140,6 @@
     const capture = document.getElementById('capture');
     const idea = document.getElementById('idea');
     const saveButton = document.getElementById('save-note');
-    const status = document.getElementById('file-status');
     const notes = document.getElementById('notes');
     const steps = ['open-demo', 'write-demo', 'save-demo'].map(id => document.getElementById(id));
     let savedCount = 0;
@@ -167,7 +165,6 @@
       saveButton.disabled = true;
       capture.close();
       setStep(2);
-      status.textContent = 'Saved · ' + savedCount + (savedCount === 1 ? ' note' : ' notes');
       const fileContent = document.getElementById('file-content');
       fileContent.scrollTop = fileContent.scrollHeight;
     }
