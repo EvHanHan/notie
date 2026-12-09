@@ -2,7 +2,7 @@
 
 ## Landing page
 
-`index.html` is a static landing-page draft. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the published beta release. A decorative Mac desktop with overlapping Google Docs, Google Meet, Jira, and Finder windows forms the background. All window content is fictional and has no external connections. The page contains a text-only interactive demo: Command-K (or Control-K) opens a simulated capture window, and Command-Enter (or Control-Enter) appends a Markdown bullet to the on-page ideas.md preview. Buttons provide the same flow on touch devices. Notes remain only in page memory, are not uploaded or written to disk, and disappear on reload. Escape closes the editor while keeping an unsaved draft until reload.
+`index.html` is a static landing-page draft. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the published beta release. The page uses a clean white theme. The page contains a text-only interactive demo: Command-K (or Control-K) opens a simulated capture window, and Command-Enter (or Control-Enter) appends a Markdown bullet to the on-page ideas.md preview. Buttons provide the same flow on touch devices. Notes remain only in page memory, are not uploaded or written to disk, and disappear on reload. Escape closes the editor while keeping an unsaved draft until reload.
 
 ## Release
 
