@@ -2534,11 +2534,11 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
 
 - (NSURL *)uniqueURLInDirectory:(NSURL *)directoryURL preferredFilename:(NSString *)preferredName fileManager:(NSFileManager *)fileManager {
     NSString *baseName = preferredName.stringByDeletingPathExtension.length > 0 ? preferredName.stringByDeletingPathExtension : @"image";
-    NSString *extension = preferredName.pathExtension.length > 0 ? preferredName.pathExtension : @"png";
-    NSURL *candidate = [directoryURL URLByAppendingPathComponent:[NSString stringWithFormat:@"%@.%@", baseName, extension]];
+    NSString *extensionSuffix = preferredName.pathExtension.length > 0 ? [@"." stringByAppendingString:preferredName.pathExtension] : @"";
+    NSURL *candidate = [directoryURL URLByAppendingPathComponent:[baseName stringByAppendingString:extensionSuffix]];
     NSUInteger suffix = 2;
     while ([fileManager fileExistsAtPath:candidate.path]) {
-        candidate = [directoryURL URLByAppendingPathComponent:[NSString stringWithFormat:@"%@-%lu.%@", baseName, (unsigned long)suffix, extension]];
+        candidate = [directoryURL URLByAppendingPathComponent:[NSString stringWithFormat:@"%@-%lu%@", baseName, (unsigned long)suffix, extensionSuffix]];
         suffix++;
     }
     return candidate;
