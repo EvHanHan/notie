@@ -125,9 +125,128 @@
       .demo-caption { margin-top: 6px; }
       footer { padding-block: 8px; }
     }
+    /* Decorative app windows make the capture demo feel like a busy Mac. */
+    body { isolation: isolate; background: #355779; }
+    .desktop { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; user-select: none; background: radial-gradient(ellipse at 85% 15%, #bd9eb3, transparent 52%), radial-gradient(ellipse at 20% 85%, #386b86, transparent 60%), linear-gradient(135deg, #537789, #334d72); }
+    .desktop::after { content: ''; position: absolute; inset: 28px 0 0; background: #07132128; }
+    .mac-menu { position: absolute; inset: 0 0 auto; height: 28px; display: flex; align-items: center; justify-content: space-between; padding-inline: 20px; background: #eef4fa8a; backdrop-filter: blur(16px); color: #172738; font-size: 13px; }
+    .mac-menu div { display: flex; gap: 20px; align-items: center; }
+    .mac-menu strong { font-weight: 650; }
+    .app-window { position: absolute; overflow: hidden; border: 1px solid #fff9; border-radius: 10px; background: #f7f9fc; color: #29394b; box-shadow: 0 18px 55px #07132144, 0 1px 5px #07132133; font-size: 13px; line-height: 1.5; }
+    .window-title { height: 34px; display: flex; align-items: center; gap: 18px; padding: 0 13px; border-bottom: 1px solid #d5dce5; background: linear-gradient(#f6f7fa, #e8ebf0); color: #5a6675; font-size: 13px; }
+    .traffic { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .traffic i { width: 10px; height: 10px; border-radius: 50%; background: #ff6159; box-shadow: inset 0 0 0 1px #0001; }
+    .traffic i:nth-child(2) { background: #ffbd2e; }
+    .traffic i:nth-child(3) { background: #28c840; }
+    .browser-address { height: 31px; margin: 6px 12px; padding: 5px 12px; border-radius: 6px; background: #e9edf4; color: #627087; font-size: 12px; }
+    .doc-window { top: 62px; left: -42px; width: 560px; height: 435px; transform: rotate(-5deg); }
+    .doc-toolbar { padding: 8px 18px 12px; border-bottom: 1px solid #dce3ed; background: #edf3fa; }
+    .doc-toolbar strong { display: block; color: #344456; font-size: 16px; font-weight: 500; }
+    .doc-toolbar p { margin: 5px 0 0; color: #66748a; word-spacing: 12px; }
+    .paper { width: 78%; height: 290px; margin: 18px auto; padding: 30px 34px; border: 1px solid #dce2e9; background: white; box-shadow: 0 1px 5px #0001; }
+    .paper h2 { margin: 0 0 12px; color: #263345; font-size: 21px; font-weight: 550; }
+    .paper p { margin: 10px 0; color: #66748a; }
+    .highlight { background: #fff0a7; color: #445064; }
+    .text-lines { height: 44px; margin-top: 16px; background: repeating-linear-gradient(to bottom, #dce2ea 0 3px, transparent 3px 13px); }
+    .meet-window { top: 49px; right: -25px; width: 520px; height: 328px; transform: rotate(4deg); background: #1c2026; border-color: #7a8492; }
+    .meet-window .browser-address { background: #32373e; color: #bbc5d2; }
+    .meet-label { display: flex; justify-content: space-between; padding: 6px 18px 10px; color: #eef2f8; }
+    .participants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px; }
+    .participant { position: relative; display: grid; place-items: center; height: 120px; border-radius: 8px; background: #3c4656; }
+    .participant:nth-child(2) { background: #4a4659; }
+    .participant:nth-child(3) { background: #354e4c; }
+    .avatar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #a4b9d1; color: #233446; font-size: 21px; }
+    .participant:nth-child(2) .avatar { background: #d3b3c9; }
+    .participant:nth-child(3) .avatar { background: #b4cbb8; }
+    .participant small { position: absolute; bottom: 8px; left: 10px; color: #eef2f8; font-size: 12px; }
+    .meet-controls { display: flex; justify-content: center; gap: 12px; padding: 14px; }
+    .meet-controls span { display: grid; place-items: center; width: 34px; height: 30px; border-radius: 18px; background: #41464e; color: #e8edf5; font-size: 15px; }
+    .meet-controls .hang-up { width: 50px; background: #d95757; }
+    .jira-window { bottom: 37px; left: -35px; width: 690px; height: 305px; transform: rotate(3deg); }
+    .jira-body { display: grid; grid-template-columns: 134px 1fr; height: calc(100% - 34px); }
+    .jira-sidebar { padding: 18px; border-right: 1px solid #dce2eb; background: #edf1f8; color: #657187; }
+    .jira-sidebar strong { color: #2464bc; font-size: 18px; }
+    .jira-sidebar p { margin: 14px 0; }
+    .board { padding: 16px; }
+    .board-title { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 16px; font-weight: 650; }
+    .board-title span { padding: 3px 8px; border-radius: 5px; background: #e1edff; color: #3168b4; font-size: 12px; }
+    .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .column { padding: 9px; border-radius: 5px; background: #edf0f5; }
+    .column-label { margin-bottom: 8px; color: #768197; font-size: 11px; font-weight: 700; }
+    .ticket { padding: 9px; margin-bottom: 8px; border-radius: 5px; background: white; box-shadow: 0 1px 2px #0002; font-size: 12px; }
+    .ticket small { display: block; margin-top: 10px; color: #8793a7; font-size: 11px; }
+    .finder-window { right: -30px; bottom: 38px; width: 476px; height: 286px; transform: rotate(-4deg); }
+    .finder-body { display: grid; grid-template-columns: 125px 1fr; height: calc(100% - 34px); }
+    .finder-sidebar { padding: 14px 16px; border-right: 1px solid #d7dce5; background: #e8edf4; color: #647086; }
+    .finder-sidebar div { margin-block: 9px; }
+    .finder-sidebar .selected { margin-inline: -7px; padding-inline: 7px; border-radius: 4px; background: #cad7e9; color: #34485e; }
+    .finder-files { padding: 16px; }
+    .file-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 5px; border-bottom: 1px solid #e8ecf1; font-size: 12px; }
+    .file-row span:first-child { color: #465e79; }
+    .file-row span:last-child { color: #8a94a5; }
+    .dock { position: absolute; bottom: 8px; left: 50%; display: flex; gap: 8px; padding: 7px 10px; border: 1px solid #fff5; border-radius: 16px; background: #e5ecf33b; backdrop-filter: blur(12px); transform: translateX(-50%); }
+    .dock span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: white; background: #5797d7; font-size: 18px; font-weight: 600; }
+    .dock span:nth-child(2) { background: #6ea27a; }
+    .dock span:nth-child(3) { background: #6488ce; }
+    .dock span:nth-child(4) { background: #bb8b55; }
+    header, main, footer { position: relative; z-index: 1; }
+    header { padding-top: 34px; }
+    .brand { text-shadow: 0 2px 12px #071321aa; }
+    header a:last-child { padding: 5px 12px; border-radius: 8px; background: #101d30e6; color: #e0e9f4; }
+    .copy { position: relative; isolation: isolate; }
+    .copy::before { content: ''; position: absolute; inset: -24px; z-index: -1; border: 1px solid #b5cce52e; border-radius: 20px; background: #101d30f2; box-shadow: 0 20px 70px #07132133; backdrop-filter: blur(12px); }
+    .file { background: #152338f2; backdrop-filter: blur(14px); }
+    .demo-caption { width: fit-content; padding: 4px 10px; border-radius: 6px; background: #101d30ed; }
+    footer { width: 100%; max-width: none; padding-inline: max(32px, calc((100vw - 1080px) / 2)); background: #101d30ed; border-color: #ffffff20; }
+    dialog::backdrop { background: #07132166; backdrop-filter: blur(2px); }
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      .copy::before { inset: -12px; border-radius: 14px; }
+      .doc-window { left: -170px; top: 80px; width: 430px; }
+      .meet-window { right: -270px; top: 48px; }
+      .jira-window { left: -320px; bottom: 35px; }
+      .finder-window { right: -290px; bottom: 100px; }
+      .mac-menu { padding-inline: 12px; }
+      .mac-menu div { gap: 12px; }
+      .mac-menu .menu-extra, .dock { display: none; }
+      footer { padding-inline: 24px; }
+    }
+    @media (max-width: 760px) and (max-height: 560px) {
+      header { padding-top: 31px; padding-bottom: 2px; }
+      .file-content { height: 65px; }
+      .steps { margin-block: 8px; }
+      .demo-caption { padding-block: 0; margin-top: 4px; }
+      footer { padding-inline: 18px; }
+    }
   </style>
 </head>
 <body>
+  <div class="desktop" aria-hidden="true" inert>
+    <div class="mac-menu"><div><strong>●</strong><strong>Finder</strong><span>File</span><span>Edit</span><span class="menu-extra">View</span><span class="menu-extra">Go</span></div><div><span>Wi-Fi</span><span>100%</span><strong>Wed 10:41</strong></div></div>
+    <div class="app-window doc-window">
+      <div class="window-title"><span class="traffic"><i></i><i></i><i></i></span> <span>Launch notes — Google Docs</span></div>
+      <div class="browser-address">docs.google.com / document / launch-notes</div>
+      <div class="doc-toolbar"><strong>Launch notes</strong><p>File Edit View Insert Format Tools</p></div>
+      <div class="paper"><h2>A few things for Monday</h2><p>We have a good starting point. Let's make the first five minutes feel effortless.</p><p><span class="highlight">What if capturing an idea took just one shortcut?</span></p><div class="text-lines"></div><p>Next steps: simplify, test, repeat.</p></div>
+    </div>
+    <div class="app-window meet-window">
+      <div class="window-title"><span class="traffic"><i></i><i></i><i></i></span> <span>Team catch-up — Google Meet</span></div>
+      <div class="browser-address">meet.google.com / team-catch-up</div>
+      <div class="meet-label"><span>Team catch-up</span><span>12:34 · 3 people</span></div>
+      <div class="participants"><div class="participant"><span class="avatar">AL</span><small>Alex</small></div><div class="participant"><span class="avatar">SM</span><small>Sam</small></div><div class="participant"><span class="avatar">YOU</span><small>You</small></div></div>
+      <div class="meet-controls"><span>♩</span><span>▣</span><span>⋮</span><span class="hang-up">⌁</span></div>
+    </div>
+    <div class="app-window jira-window">
+      <div class="window-title"><span class="traffic"><i></i><i></i><i></i></span> <span>Product board — Jira</span></div>
+      <div class="jira-body"><div class="jira-sidebar"><strong>Jira</strong><p>Product team</p><p>▦ &nbsp; Board</p><p>☷ &nbsp; Backlog</p><p>◷ &nbsp; Timeline</p></div><div class="board"><div class="board-title">This week's sprint <span>Active sprint</span></div><div class="columns"><div class="column"><div class="column-label">TO DO · 3</div><div class="ticket">Make room for good ideas<small>IDEA-24 &nbsp; ◇</small></div><div class="ticket">Review the launch copy<small>IDEA-26 &nbsp; ◇</small></div></div><div class="column"><div class="column-label">IN PROGRESS · 2</div><div class="ticket">Polish the first capture<small>IDEA-18 &nbsp; ◇</small></div><div class="ticket">Talk to early testers<small>IDEA-21 &nbsp; ◇</small></div></div><div class="column"><div class="column-label">DONE · 1</div><div class="ticket">Get a first version out<small>IDEA-12 &nbsp; ✓</small></div></div></div></div></div>
+    </div>
+    <div class="app-window finder-window">
+      <div class="window-title"><span class="traffic"><i></i><i></i><i></i></span> <strong>Documents</strong><span>⌕</span></div>
+      <div class="finder-body"><div class="finder-sidebar"><small>Favorites</small><div>◷ &nbsp; Recents</div><div>▣ &nbsp; Desktop</div><div class="selected">▤ &nbsp; Documents</div><div>↓ &nbsp; Downloads</div><div>☁ &nbsp; iCloud Drive</div></div><div class="finder-files"><div class="file-row"><span>Name</span><span>Date modified</span></div><div class="file-row"><span>▰ &nbsp; Projects</span><span>Today</span></div><div class="file-row"><span>▰ &nbsp; Screenshots</span><span>Today</span></div><div class="file-row"><span>▤ &nbsp; ideas.md</span><span>Yesterday</span></div><div class="file-row"><span>▤ &nbsp; meeting-notes.md</span><span>Monday</span></div><div class="file-row"><span>▤ &nbsp; launch-plan.pdf</span><span>Monday</span></div></div></div>
+    </div>
+    <div class="dock"><span>▣</span><span>▤</span><span>J</span><span>✎</span></div>
+  </div>
+
   <header>
     <a class="brand" href="./index.html" aria-label="Notie home">notie<span>.</span></a>
     <a href="https://github.com/EvHanHan/notie">GitHub</a>
