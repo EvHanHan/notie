@@ -33,7 +33,6 @@
     .brand { font-size: 1.6rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
     .brand span { color: var(--mint); }
     main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; padding-block: 24px; }
-    .eyebrow { margin: 0 0 18px; color: var(--mint); font-size: .875rem; }
     .intro { max-width: 430px; margin: 24px 0; color: var(--muted); font-size: 1.125rem; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
     .button { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--mint); color: #ffffff; font-weight: 700; text-decoration: none; }
@@ -74,7 +73,6 @@
       header { padding-block: 12px; }
       main { grid-template-columns: 1fr; gap: 20px; padding-block: 16px; }
       .copy { max-width: 500px; }
-      .eyebrow { margin-bottom: 10px; }
       .intro { margin-block: 12px; font-size: 1rem; }
       .steps { margin-block: 16px; gap: 8px; }
       .steps button { padding: 8px; }
@@ -88,14 +86,12 @@
     @media (max-height: 700px) {
       header { padding-block: 10px; }
       main { padding-block: 12px; }
-      .eyebrow { margin-bottom: 8px; }
       .intro { margin-block: 12px; font-size: 1rem; }
       .steps { margin-block: 14px; }
       .file-content { height: 190px; }
       footer { padding-block: 10px; }
     }
     @media (max-width: 760px) and (max-height: 700px) {
-      .eyebrow { display: none; }
       .file-content { height: 110px; }
     }
     @media (max-width: 760px) and (max-height: 560px) {
@@ -119,8 +115,7 @@
   </header>
   <main>
     <div class="copy">
-      <p class="eyebrow">A tiny app for your Mac menu bar</p>
-      <p class="intro">An idea, a shortcut, and back to your day. Try capturing a thought right here.</p>
+      <p class="intro">Notie is a mac menu app that allows you capture your thoughts when you want and get out of way when you are done.</p>
       <ol class="steps" aria-label="Try Notie in three steps">
         <li><button type="button" id="open-demo" aria-current="step"><strong>1. ⌘ K</strong><span>Open Notie</span></button></li>
         <li><button type="button" id="write-demo"><strong>2. Write</strong><span>Catch an idea</span></button></li>
