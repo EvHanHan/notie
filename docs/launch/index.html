@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Capture ideas into Markdown, Apple Notes, or Reminders with Notie, a tiny Mac menu bar app.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="./assets/notie-duck.png">
   <title>Notie — Catch the thought.</title>
   <style>
     :root {
@@ -30,8 +31,9 @@
     a:focus-visible { outline: 3px solid var(--mint); outline-offset: 5px; }
     header, main { width: min(100%, 1144px); margin-inline: auto; padding-inline: 32px; }
     header { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
-    .brand { font-size: 1.6rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
-    .brand span { color: var(--mint); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand-name > span { color: var(--mint); }
     main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; padding-block: 24px; }
     .intro { max-width: 430px; margin: 24px 0; color: var(--muted); font-size: 1.125rem; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
@@ -104,7 +106,7 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="./index.html" aria-label="Notie home">notie<span>.</span></a>
+    <a class="brand" href="./index.html" aria-label="Notie home"><img src="./assets/notie-duck.png" width="40" height="40" alt=""><span class="brand-name">notie<span>.</span></span></a>
   </header>
   <main>
     <div class="copy">
