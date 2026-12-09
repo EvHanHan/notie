@@ -1,0 +1,40 @@
+name: Beta feedback
+description: Report a problem or share feedback from the Notie beta.
+title: '[Beta] '
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Notie release
+      placeholder: beta-v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac type
+      placeholder: macOS 15.5, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you try?
+      description: Include steps to reproduce, or describe your feedback.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional screenshots or logs
+      description: Remove private note content, file paths, and other personal information before sharing.

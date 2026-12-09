@@ -1,0 +1,47 @@
+name: Build Unsigned Beta
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'beta-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build requirements
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          if ! command -v cmake >/dev/null 2>&1; then
+            brew install cmake
+          fi
+      - name: Build beta without Apple credentials
+        run: ./scripts/package.sh
+      - name: Generate download checksum
+        run: shasum -a 256 dist/*.dmg > dist/SHA256SUMS.txt
+      - name: Upload beta artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notie-unsigned-beta
+          path: |
+            dist/*.dmg
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Publish beta prerelease
+        if: startsWith(github.ref, 'refs/tags/beta-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Notie Beta (${{ github.ref_name }})
+          prerelease: true
+          make_latest: false
+          body_path: docs/BETA_RELEASE.md
+          files: |
+            dist/*.dmg
+            dist/SHA256SUMS.txt

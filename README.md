@@ -2,9 +2,17 @@
 
 A tiny macOS menu bar app for fast idea capture into a Markdown file, Apple Notes, or Apple Reminders.
 
+## Beta
+
+Notie is preparing an early beta for **macOS 14.2 or newer**, on Intel and Apple Silicon. The beta is **not Developer ID signed or notarized by Apple**, so macOS may block the first launch. Read the [beta installation guide](docs/BETA.md) for installation, permissions, and known limitations.
+
+- [Beta download](https://github.com/EvHanHan/notie/releases/tag/beta-v1.0.0) (available after the beta workflow publishes).
+- [Report a problem or share feedback](https://github.com/EvHanHan/notie/issues/new?template=beta-feedback.yml).
+- [Launch-page draft and launch kit](docs/launch/README.md).
+
 ## Download
 
-The easiest way to share Notie on GitHub is through Releases.
+Downloads are hosted on [GitHub Releases](https://github.com/EvHanHan/notie/releases). Choose a release marked **Notie Beta** for the current beta features.
 
 1. Open the latest GitHub Release.
 2. Download `Notie-<version>-macos-universal.dmg`.
@@ -52,7 +60,7 @@ For a trusted release build, provide these environment variables before running 
 
 If those variables are omitted, the script still builds a DMG for local testing, but it will not be signed or notarized.
 
-The repo also includes a GitHub Actions workflow in [release.yml](/Users/han.han@dataiku.com/Desktop/Personal/Clicky/notie/.github/workflows/release.yml) that:
+The repo also includes a GitHub Actions workflow in [release.yml](.github/workflows/release.yml) that:
 
 - builds the app on macOS
 - imports your `Developer ID Application` certificate from GitHub Secrets
@@ -60,7 +68,9 @@ The repo also includes a GitHub Actions workflow in [release.yml](/Users/han.han
 - uploads the DMG as a workflow artifact
 - attaches the DMG to a GitHub Release when you push a tag like `v1.0.0`
 
-Set these GitHub Actions secrets before shipping releases:
+For beta distribution without Apple credentials, use [beta.yml](.github/workflows/beta.yml). Run it manually to produce an artifact, or push a tag such as `beta-v1.0.0` to publish a GitHub prerelease. This workflow does not use Apple secrets.
+
+Set these GitHub Actions secrets before shipping signed and notarized releases:
 
 - `APPLE_CERTIFICATE_P12_BASE64`
 - `APPLE_CERTIFICATE_PASSWORD`
