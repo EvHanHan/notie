@@ -41,50 +41,89 @@
     .button { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--mint); color: #112b23; font-weight: 700; text-decoration: none; }
     .guide { font-size: .9375rem; }
     .compat { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
-    figure { margin: 0; padding: 12px; }
-    .capture { overflow: hidden; border-radius: 18px; background: #f9fbfe; color: #19283b; box-shadow: 0 28px 80px #0005; transform: rotate(-3deg); }
-    .bar { display: flex; justify-content: space-between; padding: 14px 18px; background: #e8eef5; font-size: .875rem; font-weight: 650; }
-    .dots { color: #7a8aa0; letter-spacing: 3px; }
-    .note { padding: 28px 26px 22px; }
-    .note p { margin: 0 0 32px; font-size: 1.5rem; line-height: 1.45; letter-spacing: -.025em; }
-    .destination { padding-top: 16px; border-top: 1px solid #d5dfe9; color: #52637a; font-size: .875rem; }
-    .capture-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; color: #52637a; font-size: .875rem; }
-    .save { padding: 6px 12px; border-radius: 7px; background: #183c30; color: white; }
-    figcaption { margin-top: 22px; color: var(--muted); text-align: center; font-size: .875rem; }
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-    footer p { max-width: 610px; margin: 0; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #468c72; outline-offset: 3px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
+    .steps button { width: 100%; padding: 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); text-align: left; }
+    .steps button[aria-current="step"] { border-color: var(--mint); background: #b2f3d00c; }
+    .steps strong { display: block; font-size: .9375rem; }
+    .steps span { display: block; margin-top: 5px; font-size: .875rem; color: var(--muted); }
+    .workspace { min-width: 0; }
+    .file { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #152338; box-shadow: 0 24px 60px #0003; }
+    .file-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+    .file-bar span { color: var(--mint); font-size: .875rem; }
+    .file-content { height: 260px; overflow: auto; padding: 24px; }
+    .file-content h2 { margin: 0 0 20px; font: 600 1.125rem/1.5 ui-monospace, monospace; color: #e0e9f4; }
+    .empty { color: var(--muted); font-size: .9375rem; }
+    .empty button { display: inline; padding: 0; border: 0; background: none; color: var(--mint); text-decoration: underline; text-underline-offset: 4px; }
+    #notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .9375rem/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; color: #e0e9f4; }
+    .demo-caption { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    footer p { margin: 0; }
     footer a { white-space: nowrap; }
+    dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; overflow: auto; border: 1px solid #d5dfe9; border-radius: 16px; background: #f9fbfe; color: #19283b; box-shadow: 0 30px 100px #0006; }
+    dialog::backdrop { background: #060e1c99; backdrop-filter: blur(5px); }
+    .dialog-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #e8eef5; }
+    .dialog-bar h2 { margin: 0; font-size: .9375rem; font-weight: 650; }
+    .close { width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: #52637a; font-size: 1.25rem; }
+    .editor { padding: 20px; }
+    textarea { display: block; width: 100%; min-height: 150px; max-height: 40svh; resize: vertical; padding: 8px; border: 0; border-radius: 5px; background: transparent; color: #19283b; font-size: 1.125rem; line-height: 1.6; }
+    textarea::placeholder { color: #6a7b90; }
+    .editor-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #d5dfe9; }
+    .editor-bottom p { margin: 0; color: #52637a; font-size: .875rem; }
+    .save { padding: 9px 16px; border: 0; border-radius: 8px; background: #183c30; color: white; font-weight: 600; }
+    .save:disabled { opacity: .4; cursor: default; }
     @media (max-width: 760px) {
       header, main, footer { padding-inline: 24px; }
-      header { padding-block: 16px; }
-      main { grid-template-columns: 1fr; padding-block: 20px; }
-      .copy { max-width: 500px; }
-      h1 { font-size: clamp(3.5rem, 10vw, 5rem); }
-      .intro { margin-block: 20px; }
-      figure { display: none; }
-      footer { align-items: flex-start; flex-direction: column; gap: 10px; padding-block: 16px; }
-    }
-    @media (max-height: 620px) {
       header { padding-block: 12px; }
-      main { padding-block: 12px; }
+      main { grid-template-columns: 1fr; gap: 20px; padding-block: 16px; }
+      .copy { max-width: 500px; }
       .eyebrow { margin-bottom: 10px; }
       h1 { font-size: 3rem; }
-      .intro { margin-block: 14px; font-size: 1rem; }
+      h1 br { display: none; }
+      .intro { margin-block: 12px; font-size: 1rem; }
+      .steps { margin-block: 16px; gap: 8px; }
+      .steps button { padding: 8px; }
+      .actions { gap: 18px; }
+      .button { padding: 9px 18px; }
       .compat { margin-top: 10px; }
+      .file-content { height: 150px; padding: 16px; }
+      .file-content h2 { margin-bottom: 12px; }
+      .file-bar { padding: 9px 16px; }
+      .demo-caption { margin-top: 8px; }
       footer { padding-block: 12px; }
-      .note p { font-size: 1.25rem; }
     }
-    @media (max-width: 760px) and (max-height: 540px) {
-      .eyebrow { display: none; }
-      h1 { font-size: 2.75rem; }
-      .intro { margin-block: 12px; line-height: 1.45; }
-      .button { padding-block: 10px; }
-      footer { padding-block: 10px; gap: 6px; }
+    @media (max-height: 700px) {
+      header { padding-block: 10px; }
+      main { padding-block: 12px; }
+      .eyebrow { margin-bottom: 8px; }
+      h1 { font-size: 3rem; }
+      .intro { margin-block: 12px; font-size: 1rem; }
+      .steps { margin-block: 14px; }
+      .compat { margin-top: 10px; }
+      .file-content { height: 190px; }
+      footer { padding-block: 10px; }
     }
-    @media (max-width: 360px) {
-      header, main, footer { padding-inline: 20px; }
-      .actions { gap: 14px; }
-      .button { padding-inline: 16px; }
+    @media (max-width: 760px) and (max-height: 700px) {
+      .eyebrow, .compat { display: none; }
+      h1 { font-size: 2.5rem; }
+      .file-content { height: 110px; }
+    }
+    @media (max-width: 760px) and (max-height: 560px) {
+      header, main, footer { padding-inline: 18px; }
+      header { padding-block: 4px; }
+      main { gap: 12px; padding-block: 8px; }
+      .intro { display: none; }
+      h1 { font-size: 2rem; }
+      .steps { margin-block: 10px; }
+      .steps button { padding: 6px; }
+      footer > a { display: none; }
+      .file-content { height: 85px; padding: 10px 14px; }
+      .file-content h2 { margin-bottom: 6px; font-size: 1rem; }
+      .file-bar { padding-block: 7px; }
+      .demo-caption { margin-top: 6px; }
+      footer { padding-block: 8px; }
     }
   </style>
 </head>
@@ -96,29 +135,93 @@
   <main>
     <div class="copy">
       <p class="eyebrow">A tiny app for your Mac menu bar</p>
-      <h1>Catch the<br>thought<span>.</span></h1>
-      <p class="intro">Capture ideas into Markdown, Apple Notes, or Reminders. Save the thought, then get back to your day.</p>
+      <h1>Catch the<br> thought<span>.</span></h1>
+      <p class="intro">An idea, a shortcut, and back to your day. Try capturing a thought right here.</p>
+      <ol class="steps" aria-label="Try Notie in three steps">
+        <li><button type="button" id="open-demo" aria-current="step"><strong>1. ⌘ K</strong><span>Open Notie</span></button></li>
+        <li><button type="button" id="write-demo"><strong>2. Write</strong><span>Catch an idea</span></button></li>
+        <li><button type="button" id="save-demo" aria-label="3. Command Enter Save to file"><strong>3. ⌘ ↵</strong><span>Save to file</span></button></li>
+      </ol>
       <div class="actions">
         <a class="button" href="https://github.com/EvHanHan/notie/releases/tag/beta-v1.0.0">Get the beta</a>
         <a class="guide" href="https://github.com/EvHanHan/notie/blob/main/docs/BETA.md">Installation guide</a>
       </div>
       <p class="compat">macOS 14.2+ · Apple Silicon &amp; Intel</p>
     </div>
-    <figure>
-      <div class="capture" role="img" aria-label="Illustrative Notie capture window with a note saved to ideas.md.">
-        <div class="bar"><span class="dots" aria-hidden="true">● ● ●</span><span>New note</span><span>Notie</span></div>
-        <div class="note">
-          <p>An idea worth keeping.<br>A little less switching.<br>A little more doing.</p>
-          <div class="destination">Write to File &nbsp; · &nbsp; ideas.md</div>
-          <div class="capture-bottom"><span>⌘↩ to save</span><span class="save">Save</span></div>
+    <section class="workspace" aria-label="Simulated Markdown file">
+      <div class="file">
+        <div class="file-bar"><strong>ideas.md</strong><span id="file-status" role="status" aria-live="polite">Try ⌘K</span></div>
+        <div class="file-content" id="file-content">
+          <h2># My ideas</h2>
+          <p class="empty" id="empty">Your next idea goes here.<br>Press ⌘K or <button type="button" id="start-demo">click to try it</button>.</p>
+          <pre id="notes" aria-label="Saved Markdown notes"></pre>
         </div>
       </div>
-      <figcaption>An illustrative capture example.</figcaption>
-    </figure>
+      <p class="demo-caption">Demo only · No real file is changed.</p>
+    </section>
   </main>
   <footer>
-    <p>Early beta · Not Apple-notarized. macOS may block the first launch; see the installation guide.</p>
+    <p>macOS beta · Not Apple-notarized. <a href="https://github.com/EvHanHan/notie/blob/main/docs/BETA.md">Installation help</a>.</p>
     <a href="https://github.com/EvHanHan/notie/issues/new?template=beta-feedback.yml">Share feedback</a>
   </footer>
+  <dialog id="capture" aria-labelledby="capture-title">
+    <div class="dialog-bar"><h2 id="capture-title">New note · Notie demo</h2><button class="close" id="close-demo" type="button" aria-label="Close capture">×</button></div>
+    <form class="editor" id="capture-form">
+      <textarea id="idea" aria-label="Your idea" placeholder="What's on your mind?" maxlength="10000" autofocus></textarea>
+      <div class="editor-bottom"><p>Write to File · <strong>ideas.md</strong><br>⌘ Enter to save</p><button class="save" id="save-note" type="submit" disabled>Save note</button></div>
+    </form>
+  </dialog>
+  <script>
+    const capture = document.getElementById('capture');
+    const idea = document.getElementById('idea');
+    const saveButton = document.getElementById('save-note');
+    const status = document.getElementById('file-status');
+    const notes = document.getElementById('notes');
+    const steps = ['open-demo', 'write-demo', 'save-demo'].map(id => document.getElementById(id));
+    let savedCount = 0;
+    function setStep(index) {
+      steps.forEach((step, i) => {
+        if (i === index) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+    }
+    function openCapture() {
+      if (!capture.open) capture.showModal();
+      setStep(idea.value.trim() ? 2 : 1);
+      idea.focus();
+    }
+    function saveIdea() {
+      const text = idea.value.trim();
+      if (!text) { idea.focus(); return; }
+      const markdown = '- ' + text.replace(/\r\n?/g, '\n').replace(/\n/g, '\n  ');
+      notes.textContent += (savedCount ? '\n\n' : '') + markdown;
+      savedCount += 1;
+      document.getElementById('empty').hidden = true;
+      idea.value = '';
+      saveButton.disabled = true;
+      capture.close();
+      setStep(2);
+      status.textContent = 'Saved · ' + savedCount + (savedCount === 1 ? ' note' : ' notes');
+      const fileContent = document.getElementById('file-content');
+      fileContent.scrollTop = fileContent.scrollHeight;
+    }
+    ['open-demo', 'write-demo', 'start-demo'].forEach(id => document.getElementById(id).addEventListener('click', openCapture));
+    document.getElementById('save-demo').addEventListener('click', () => {
+      if (capture.open && idea.value.trim()) saveIdea();
+      else openCapture();
+    });
+    document.getElementById('close-demo').addEventListener('click', () => capture.close());
+    capture.addEventListener('close', () => setStep(savedCount ? 2 : 0));
+    idea.addEventListener('input', () => {
+      saveButton.disabled = !idea.value.trim();
+      setStep(idea.value.trim() ? 2 : 1);
+    });
+    document.getElementById('capture-form').addEventListener('submit', event => { event.preventDefault(); saveIdea(); });
+    document.addEventListener('keydown', event => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.isComposing) return;
+      if (event.key.toLowerCase() === 'k') { event.preventDefault(); openCapture(); }
+      if (event.key === 'Enter' && capture.open) { event.preventDefault(); saveIdea(); }
+    });
+  </script>
 </body>
 </html>
