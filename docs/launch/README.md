@@ -2,7 +2,13 @@
 
 ## Landing page
 
-`index.html` is a static landing-page draft. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the published beta release. The page uses a black-and-white theme. The page contains a text-only interactive demo: Command-K (or Control-K) opens a simulated capture window, and Command-Enter (or Control-Enter) appends a Markdown bullet to the on-page ideas.md preview. Buttons provide the same flow on touch devices. Notes remain only in page memory, are not uploaded or written to disk, and disappear on reload. Escape closes the editor while keeping an unsaved draft until reload.
+`index.html` is the static landing page published at **https://notie.spring-salmon.workers.dev/**. Open it locally or serve this directory with `python3 -m http.server 8080 --directory docs/launch`. It has no analytics, mailing-list service, or external fonts. Its download button links to the published beta release. The page uses a black-and-white theme. The page contains a text-only interactive demo: Command-K (or Control-K) opens a simulated capture window, and Command-Enter (or Control-Enter) appends a Markdown bullet to the on-page ideas.md preview. Buttons provide the same flow on touch devices. Notes remain only in page memory, are not uploaded or written to disk, and disappear on reload. Escape closes the editor while keeping an unsaved draft until reload.
+
+## Hosting
+
+The site is deployed as static assets to the Cloudflare Worker **notie**, in the **Spring Salmon** account. Cloudflare serves this static-only site at no charge under the current account configuration. The app download remains on GitHub Releases.
+
+This is a **direct-upload deployment**; GitHub pushes do not automatically update the live site. To publish changes, open Cloudflare → Workers & Pages → notie → New deployment, and upload a folder containing only `index.html` and `assets/notie-duck.png` from this directory. Keep `assets/` nested beside `index.html`. The launch-kit README is not part of the published files. After deploying, check the icon, download link, and Command-K / Command-Enter demo at the public URL.
 
 ## Release
 

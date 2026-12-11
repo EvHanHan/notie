@@ -8,7 +8,7 @@ Notie is available as an early beta for **macOS 14.2 or newer**, on Intel and Ap
 
 - [Beta download](https://github.com/EvHanHan/notie/releases/tag/beta-v1.0.0).
 - [Report a problem or share feedback](https://github.com/EvHanHan/notie/issues/new?template=beta-feedback.yml).
-- [Launch-page draft and launch kit](docs/launch/README.md).
+- [Website](https://notie.spring-salmon.workers.dev/) · [Launch kit and hosting notes](docs/launch/README.md).
 
 ## Download
 
