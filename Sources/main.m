@@ -6,6 +6,7 @@
 #import <CoreAudio/AudioHardwareTapping.h>
 #import <ScreenCaptureKit/ScreenCaptureKit.h>
 #import <os/log.h>
+#import "DrawingCapture.h"
 
 static NSString * const MarkdownFileBookmarkKey = @"MarkdownFileBookmark";
 static NSString * const MarkdownFilePathKey = @"MarkdownFilePath";
@@ -442,6 +443,8 @@ static NSArray<NSPasteboardType> *NotiePasteboardImageTypes(void) {
 @property NSMapTable<NSTextAttachment *, NSString *> *attachmentImageIDs;
 @property EKEventStore *eventStore;
 @property EventHotKeyRef hotKeyRef;
+@property EventHotKeyRef drawingHotKeyRef;
+@property NotieDrawingCapture *drawingCapture;
 @property EventHandlerRef handlerRef;
 @property NSMenuItem *recordMenuItem;
 @property NSMenuItem *screenRecordMenuItem;
@@ -467,6 +470,8 @@ static NSArray<NSPasteboardType> *NotiePasteboardImageTypes(void) {
 @property dispatch_queue_t recordingQueue;
 @property NSMutableSet<NSTask *> *activeTranscriptionTasks;
 - (void)showCaptureWindow:(id)sender;
+- (void)drawOnScreenshot:(id)sender;
+- (void)closeDrawing:(id)sender;
 - (void)startTranscriptionForSessionAtURL:(NSURL *)sessionURL;
 - (void)startTranscriptionForSessionAtURL:(NSURL *)sessionURL completion:(NotieTranscriptionCompletion)completion;
 - (void)chooseAudioFileForTranscription:(id)sender;
@@ -493,6 +498,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     dispatch_async(dispatch_get_main_queue(), ^{
         if (hotKeyID.signature != 'NOTI') return;
         if (hotKeyID.id == 1) [delegate showCaptureWindow:nil];
+        if (hotKeyID.id == 3) [delegate drawOnScreenshot:nil];
     });
     return noErr;
 }
@@ -507,6 +513,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     self.activeTranscriptionTasks = [NSMutableSet set];
     self.transcriptionLogMessages = [NSMutableArray array];
     self.recordingLogMessages = [NSMutableArray array];
+    self.drawingCapture = [NotieDrawingCapture new];
     [self buildMainMenu];
     [self buildStatusItem];
     [self buildWindow];
@@ -515,6 +522,7 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
 
 - (void)applicationWillTerminate:(NSNotification *)notification {
     if (_hotKeyRef) UnregisterEventHotKey(_hotKeyRef);
+    if (_drawingHotKeyRef) UnregisterEventHotKey(_drawingHotKeyRef);
     if (_handlerRef) RemoveEventHandler(_handlerRef);
 }
 
@@ -582,6 +590,13 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     [menu addItem:[NSMenuItem separatorItem]];
     [menu addItem:[[NSMenuItem alloc] initWithTitle:@"New Note" action:@selector(showCaptureWindow:) keyEquivalent:@"k"]];
     [menu addItem:[[NSMenuItem alloc] initWithTitle:@"Save Note" action:@selector(saveNote:) keyEquivalent:@"\r"]];
+    NSMenuItem *drawItem = [[NSMenuItem alloc] initWithTitle:@"Draw on Screenshot" action:@selector(drawOnScreenshot:) keyEquivalent:@"d"];
+    drawItem.keyEquivalentModifierMask = NSEventModifierFlagControl | NSEventModifierFlagOption;
+    drawItem.target = self;
+    [menu addItem:drawItem];
+    NSMenuItem *closeDrawingItem = [[NSMenuItem alloc] initWithTitle:@"Close Drawing" action:@selector(closeDrawing:) keyEquivalent:@""];
+    closeDrawingItem.target = self;
+    [menu addItem:closeDrawingItem];
     [menu addItem:[NSMenuItem separatorItem]];
 
     NSMenuItem *foldersItem = [[NSMenuItem alloc] initWithTitle:@"Open Folder" action:nil keyEquivalent:@""];
@@ -1676,9 +1691,18 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
     EventTypeSpec eventType = { kEventClassKeyboard, kEventHotKeyPressed };
     InstallEventHandler(GetApplicationEventTarget(), HotKeyHandler, 1, &eventType, (__bridge void *)self, &_handlerRef);
     RegisterEventHotKey(kVK_ANSI_K, cmdKey, hotKeyID, GetApplicationEventTarget(), 0, &_hotKeyRef);
+    EventHotKeyID drawingID = { 'NOTI', 3 };
+    OSStatus drawingStatus = RegisterEventHotKey(kVK_ANSI_D, controlKey | optionKey, drawingID, GetApplicationEventTarget(), 0, &_drawingHotKeyRef);
+    if (drawingStatus != noErr) {
+        [self showErrorWithTitle:@"Drawing shortcut unavailable" message:@"Another app may be using Control–Option–D. Quit Screen Ink if it is still running, or use Draw on Screenshot from Notie’s menu."];
+    }
 }
 
+- (void)drawOnScreenshot:(id)sender { [self.drawingCapture capture]; }
+- (void)closeDrawing:(id)sender { [self.drawingCapture close]; }
+
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+    if (menuItem.action == @selector(closeDrawing:)) return self.drawingCapture.visible;
     if (menuItem.action == @selector(saveNote:)) return self.window.isVisible;
     if (menuItem == self.recordMenuItem || menuItem == self.screenRecordMenuItem ||
         menuItem == self.openNotesFolderMenuItem || menuItem == self.openRecordingFolderMenuItem ||
@@ -2650,6 +2674,15 @@ static OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef event, v
 
 int main(int argc, const char * argv[]) {
     @autoreleasepool {
+        if ([NSProcessInfo.processInfo.arguments containsObject:@"--test-drawing"]) {
+            if (!NSProcessInfo.processInfo.environment[@"NOTIE_DRAWING_DIRECTORY"].length) {
+                fprintf(stderr, "Set NOTIE_DRAWING_DIRECTORY to a temporary directory for tests.\n");
+                return 2;
+            }
+            BOOL passed = NotieRunDrawingTests();
+            puts(passed ? "Drawing lifecycle checks passed" : "Drawing lifecycle checks failed");
+            return passed ? 0 : 1;
+        }
         NSApplication *app = [NSApplication sharedApplication];
         AppDelegate *delegate = [AppDelegate new];
         app.delegate = delegate;

@@ -1,0 +1,60 @@
+Notie 1.1.0 beta — screenshot drawing with Codex
+
+REQUIREMENTS
+macOS 14.2 or newer, on Intel or Apple Silicon.
+For drawing with Codex: Codex desktop with local MCP support and Python 3.8+.
+The optional connection script also needs the Codex CLI installed.
+
+INSTALL
+1. Quit any older Notie and standalone Screen Ink app.
+2. Drag Notie.app from this disk image into Applications.
+3. Open Notie from Applications. Look for its duck icon in the Mac menu bar.
+
+This beta is ad-hoc signed, not Developer ID signed or notarized by Apple.
+macOS may block the first launch. If you trust this download, use System
+Settings > Privacy & Security > Open Anyway. Managed Macs may block this;
+follow your organization's policy. Do not disable system-wide protections.
+Apple's guidance: https://support.apple.com/en-us/102445
+
+CONNECT TO YOUR OWN CODEX
+After Notie is installed in Applications, double-click
+"Connect Notie to Codex.command" on this disk image. It registers a local
+read-only image tool in YOUR Codex configuration. It does not use or copy
+anyone else's Codex account, API key, chat history, or screenshots.
+
+The script reports any missing Codex CLI or Python prerequisite. If needed,
+ask your IT team to install approved versions. Alternatively, in Codex
+Settings > MCP servers, add a local STDIO server with:
+
+  Name: screen-ink
+  Command: the absolute path to your Python 3 executable
+  Arguments: /Applications/Notie.app/Contents/Resources/codex/server.py
+
+Restart the MCP connection or Codex desktop so it loads the new tool.
+The screen-ink name preserves compatibility with the earlier prototype.
+
+DRAW WHILE TALKING
+1. Start a Codex voice conversation and bring the window you want to discuss
+   to the front.
+2. Press Control + Option + D, or choose Draw on Screenshot in Notie's menu.
+3. Grant Screen Recording permission to Notie if macOS asks. You may need
+   to relaunch Notie after changing permission.
+4. Draw with your mouse or trackpad while talking. Each finished stroke is saved.
+5. Pause drawing for two seconds: the overlay closes automatically. It waits
+   for your first stroke before starting this timer. Close also works manually.
+6. Say "Use Notie's latest drawing" or "Look at my drawing". Codex calls
+   read_latest_drawing to receive and interpret the annotated screenshot.
+
+LOCAL DATA
+Captures contain the entire selected display, including other visible windows
+and notifications. Only the latest capture is kept. Files are stored at:
+  ~/Library/Application Support/Notie/Drawings/latest.png
+  ~/Library/Application Support/Notie/Drawings/latest.json
+Delete these files to remove the saved drawing. Closing or quitting Notie
+does not delete them. The app does not stream your screen or record audio
+for this drawing feature. Codex processes an image when it requests the tool,
+under your own account and workspace settings.
+
+FEEDBACK
+https://github.com/EvHanHan/notie/issues
+Please remove private information from screenshots and logs before sharing.

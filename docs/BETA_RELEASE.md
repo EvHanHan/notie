@@ -1,5 +1,17 @@
 An early beta of Notie: capture ideas from your Mac menu bar into Markdown, Apple Notes, or Apple Reminders. Also includes audio/screen recording and on-device English transcription.
 
+### New in 1.1.0
+
+- Draw on a frozen screenshot while speaking in an existing Codex voice chat.
+- Use Control–Option–D or **Draw on Screenshot** from Notie's menu.
+- Drawings save after each stroke and close after a two-second pause.
+- A local MCP image reader connects Notie to each user's own Codex.
+- The DMG includes **Connect Notie to Codex.command** and **Notie Quick Start.txt**.
+
+The Codex drawing connection requires Python 3.8+ and a Codex desktop version with
+local MCP support. The optional setup script also requires the Codex CLI. Install
+Notie in Applications before running the script, then restart the MCP connection.
+
 **Requires macOS 14.2 or newer. Supports Apple Silicon and Intel.**
 
 ### Install
