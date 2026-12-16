@@ -19,9 +19,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.2</string>
 	<key>LSUIElement</key>
@@ -34,5 +34,7 @@
 	<string>Notie records microphone audio together with your Mac’s system audio and screen recordings.</string>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Notie records system audio from calls and other apps when you choose Record or Record Screen.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Notie captures your screen when you choose Draw on Screenshot or Record Screen.</string>
 </dict>
 </plist>

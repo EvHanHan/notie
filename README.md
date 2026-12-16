@@ -82,6 +82,55 @@ Set these GitHub Actions secrets before shipping signed and notarized releases:
 
 ## Use
 
+### Draw while talking to Codex
+
+Choose **Draw on Screenshot** from Notie's menu, or press **Control + Option + D**.
+Notie freezes the display under your pointer and opens a red freehand drawing surface.
+Keep talking in your existing Codex voice conversation while drawing. Each completed
+stroke saves an updated image. After your first stroke, a **two-second pause** closes
+the overlay automatically; a held stroke never times out. **Close** and the **Close
+Drawing** menu action also save and dismiss it manually. Closing returns focus to the
+app you were using. There is no drawing undo or separate Save step.
+
+Allow **Notie** under macOS Screen Recording if asked. This feature captures a display
+only on request; it does not record audio or start a voice chat. The saved screenshot
+includes the entire display, including other visible windows and notifications.
+
+The app bundles a local, read-only Python MCP server. After installing this version,
+connect it to Codex from a terminal with the Codex CLI available:
+
+```sh
+zsh scripts/connect-codex.sh /Applications/Notie.app
+```
+
+For a local development build, pass `"$PWD/build/Notie.app"` instead. Restart the Codex
+MCP connection/client, then say **“Look at my drawing.”** The server returns the latest
+PNG and its capture revision through `read_latest_drawing`. It does not stream video
+or automatically send the image when the overlay closes. No additional model API key
+or cloud service is needed; Codex processes the image when it requests the tool.
+
+The connection uses the existing `screen-ink` registration name to replace the earlier
+prototype rather than leaving duplicate tools installed. Quit standalone **Screen Ink**
+before trying Notie's shortcut, since both use Control + Option + D. Notie's existing
+note shortcut, recording, and transcription controls remain available.
+
+Drawings are saved in `~/Library/Application Support/Notie/Drawings/latest.png` with
+metadata in `latest.json`. Each capture replaces the previous one; closing or quitting
+leaves the latest capture available for discussion. Delete these two files to remove it.
+
+Focused development checks:
+
+```sh
+python3 -m unittest discover -s codex -p 'test_*.py'
+NOTIE_DRAWING_DIRECTORY="$(mktemp -d)" build/Notie.app/Contents/MacOS/Notie --test-drawing
+```
+
+To rebuild the app locally while reusing an existing transcription helper, set
+`NOTIE_TRANSCRIBER_BINARY` to that helper's absolute path when running `scripts/build.sh`.
+Release builds omit this variable and compile the universal helper normally.
+
+### Notes and recording
+
 1. Open `build/Notie.app` after building locally, or install the packaged release app from the DMG if you downloaded one from GitHub Releases.
 2. Click the `✎` menu bar icon and choose **Settings → Default Note File**.
 3. Press `⌘K` or click the `✎` menu bar icon and choose **New Note**.

@@ -39,6 +39,9 @@ fi
 mkdir -p "$STAGING_DIR"
 cp -R "$APP_BUNDLE" "$STAGING_DIR/"
 ln -s /Applications "$STAGING_DIR/Applications"
+cp "$ROOT_DIR/scripts/connect-codex.sh" "$STAGING_DIR/Connect Notie to Codex.command"
+chmod 755 "$STAGING_DIR/Connect Notie to Codex.command"
+cp "$ROOT_DIR/docs/SHARING.txt" "$STAGING_DIR/Notie Quick Start.txt"
 
 hdiutil create \
   -volname "$APP_NAME" \

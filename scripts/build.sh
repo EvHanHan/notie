@@ -25,7 +25,14 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$HELPERS_DIR" "$MODULE_CACHE_DIR"
 cp "$INFO_PLIST_SOURCE" "$CONTENTS_DIR/Info.plist"
 cp "$ICON_SOURCE" "$RESOURCES_DIR/AppIcon.icns"
 cp "$MENU_BAR_ICON_SOURCE" "$RESOURCES_DIR/MenuBarDuckTemplate.png"
+mkdir -p "$RESOURCES_DIR/codex"
+cp "$ROOT_DIR/codex/server.py" "$RESOURCES_DIR/codex/server.py"
 
+if [[ -n "${NOTIE_TRANSCRIBER_BINARY:-}" ]]; then
+  # Optional local development shortcut: reuse a previously built helper.
+  # Release builds leave this unset and compile both architectures below.
+  cp "$NOTIE_TRANSCRIBER_BINARY" "$HELPERS_DIR/notie-transcriber"
+else
 if ! command -v cargo >/dev/null 2>&1; then
   echo "cargo is required to build the local transcription helper. Install Rust with https://rustup.rs" >&2
   exit 1
@@ -67,6 +74,7 @@ lipo -create \
   "$TRANSCRIBER_DIR/target/$X86_TARGET/release/notie-transcriber" \
   -output "$HELPERS_DIR/notie-transcriber"
 chmod 755 "$HELPERS_DIR/notie-transcriber"
+fi
 
 env CLANG_MODULE_CACHE_PATH="$MODULE_CACHE_DIR" \
   clang \
@@ -82,6 +90,7 @@ env CLANG_MODULE_CACHE_PATH="$MODULE_CACHE_DIR" \
   -framework CoreAudio \
   -framework ScreenCaptureKit \
   "$ROOT_DIR/Sources/main.m" \
+  "$ROOT_DIR/Sources/DrawingCapture.m" \
   -o "$MACOS_DIR/$APP_NAME"
 
 if ! command -v codesign >/dev/null 2>&1; then

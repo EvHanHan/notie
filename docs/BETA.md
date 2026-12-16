@@ -26,6 +26,23 @@ This beta is ad-hoc signed, not Developer ID signed or notarized. Apple's [insta
 
 You can also select Apple Notes or Apple Reminders in the capture window. Apple Notes can receive images; Reminders ignores images.
 
+## Screenshot drawing with Codex
+
+The 1.1.0 beta adds **Draw on Screenshot** and **Control–Option–D**. Draw while talking
+in Codex, then pause for two seconds to save and close. A held stroke stays open.
+
+Install the app in Applications, then run **Connect Notie to Codex.command** from
+the DMG. This connects the local image reader to your own Codex account; it does
+not share someone else's credentials. Python 3.8+ and local MCP support are required;
+the script also requires the Codex CLI. See **Notie Quick Start.txt** on the DMG for
+manual setup. Restart the Codex connection, grant Notie Screen Recording permission
+when asked, and say “Look at my drawing” after drawing.
+
+The latest annotated display image stays in
+`~/Library/Application Support/Notie/Drawings/` until replaced or deleted. It may
+include other visible windows and notifications. It is sent to Codex when its
+drawing tool is called, not automatically when drawing mode closes.
+
 ## Recording and transcription
 
 Choose **Settings → Recordings Folder** before recording. Use **Record Audio** or **Record Screen**, then stop the recording from the menu. macOS requests the permissions needed by the selected feature, such as microphone, screen and system audio recording, Apple Notes automation, or Reminders access.
